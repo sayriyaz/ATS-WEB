@@ -4,7 +4,7 @@ import GalleryPageClient from "@/components/GalleryPageClient";
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://alwahaatechnical.com";
 
 export const metadata: Metadata = {
-  title: "Pool Construction Gallery | Alwahaa Technical Services LLC",
+  title: "Pool Construction Gallery Dubai",
   description:
     "Browse 500+ completed luxury swimming pool projects — infinity pools, rooftop pools, jacuzzis, water features and landscaping across Dubai and UAE by Alwahaa Technical Services.",
   alternates: { canonical: `${siteUrl}/gallery` },

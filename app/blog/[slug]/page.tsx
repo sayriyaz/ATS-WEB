@@ -23,8 +23,10 @@ export async function generateMetadata({
   const post = getPost(params.slug);
   if (!post) return {};
   return {
-    title: `${post.title} | Alwahaa Technical Services`,
+    // layout.tsx title template appends "| Alwahaa Technical Services"
+    title: post.title,
     description: post.description,
+    keywords: post.keywords,
     alternates: { canonical: `${siteUrl}/blog/${post.slug}` },
     openGraph: {
       title: post.title,
@@ -33,7 +35,7 @@ export async function generateMetadata({
       type: "article",
       publishedTime: post.date,
       images: post.coverImage
-        ? [{ url: `${siteUrl}${post.coverImage}`, width: 1200, height: 630 }]
+        ? [{ url: `${siteUrl}${post.coverImage}`, alt: post.imageAlt ?? post.title }]
         : undefined,
     },
     twitter: {
@@ -103,6 +105,10 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
     description: post.description,
     datePublished: post.date,
     dateModified: post.date,
+    ...(post.coverImage && { image: [`${siteUrl}${post.coverImage}`] }),
+    ...(post.keywords && { keywords: post.keywords.join(", ") }),
+    articleSection: post.category,
+    inLanguage: "en-AE",
     author: {
       "@type": "Organization",
       name: "Alwahaa Technical Services LLC",

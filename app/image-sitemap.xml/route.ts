@@ -28,6 +28,12 @@ const OG_IMAGES = [
 
 const BLOG_IMAGES = [
   {
+    url: `${siteUrl}/blog/eid-al-etihad-55-uae-national-day-2026`,
+    src: "/images/blog/eid_al_etihad_55.jpg",
+    title: "Alwahaa Technical Services — Eid Al Etihad 55, 55th UAE National Day 2026",
+    caption: "Alwahaa Technical Services LLC celebrates Eid Al Etihad 55, the UAE's 55th National Day on 2 December 2026",
+  },
+  {
     url: `${siteUrl}/blog/swimming-pool-cost-dubai`,
     src: "/images/blog/pool-cost.png",
     title: "Alwahaa Technical Services — Swimming Pool Construction Cost in Dubai 2025",

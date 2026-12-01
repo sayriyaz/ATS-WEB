@@ -12,7 +12,7 @@ import CTA from "@/components/CTA";
 import Footer from "@/components/Footer";
 
 export const metadata: Metadata = {
-  title: "Preview | Alwahaa Technical Services LLC",
+  title: "Preview",
   robots: { index: false, follow: false },
 };
 

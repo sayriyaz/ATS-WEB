@@ -7,7 +7,7 @@ import { Phone, MessageCircle, Mail, Clock, MapPin } from "lucide-react";
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://alwahaatechnical.com";
 
 export const metadata: Metadata = {
-  title: "Get a Free Quote | Alwahaa Technical Services LLC",
+  title: "Get a Free Pool Quote in Dubai",
   description:
     "Request a free, no-obligation quote for swimming pool construction, maintenance, jacuzzi installation, water features, or landscaping in Dubai and the UAE. Response within minutes during business hours.",
   alternates: { canonical: `${siteUrl}/quote` },

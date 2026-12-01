@@ -12,6 +12,8 @@ export interface PostMeta {
   category: string;
   readTime: string;
   coverImage: string;
+  keywords?: string[];
+  imageAlt?: string;
 }
 
 export interface Post extends PostMeta {
