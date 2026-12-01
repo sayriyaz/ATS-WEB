@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { galleryBreadcrumb } from "@/components/JsonLd";
 import GalleryPageClient from "@/components/GalleryPageClient";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://alwahaatechnical.com";
@@ -100,6 +101,10 @@ export default function GalleryPage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(gallerySchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(galleryBreadcrumb) }}
       />
       <GalleryPageClient />
     </>

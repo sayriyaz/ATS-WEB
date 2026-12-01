@@ -14,6 +14,12 @@ export interface PostMeta {
   coverImage: string;
   keywords?: string[];
   imageAlt?: string;
+  /** Last substantive update (YYYY-MM-DD). Drives dateModified + sitemap lastmod. */
+  updated?: string;
+  /** Answer-first summary shown at top of post — the passage AI engines quote. */
+  summary?: string;
+  /** Rendered as a visible FAQ section and emitted as FAQPage JSON-LD. */
+  faqs?: { q: string; a: string }[];
 }
 
 export interface Post extends PostMeta {

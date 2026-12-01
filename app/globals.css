@@ -137,3 +137,30 @@ body {
     opacity: 0;
   }
 }
+
+/* Shimmer sweep on hover — add `btn-shine` to any button/link */
+.btn-shine {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.btn-shine::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    110deg,
+    transparent 25%,
+    rgba(255, 255, 255, 0.45) 45%,
+    rgba(255, 255, 255, 0.15) 55%,
+    transparent 75%
+  );
+  transform: translateX(-120%);
+  transition: transform 0.75s ease;
+}
+.btn-shine > * { position: relative; }
+.btn-shine:hover::after { transform: translateX(120%); }
+@media (prefers-reduced-motion: reduce) {
+  .btn-shine::after { display: none; }
+}

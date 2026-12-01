@@ -269,7 +269,7 @@ const faq = {
   ],
 };
 
-const breadcrumb = {
+export const galleryBreadcrumb = {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
   itemListElement: [
@@ -401,18 +401,21 @@ const serviceList = {
 };
 
 // Sitewide: entity/identity schema, no ratings — safe on every page.
-const SITEWIDE_SCHEMAS = [organization, website, webpage, faq, breadcrumb, serviceList];
+// Sitewide: identity only. Page-specific types (FAQPage, WebPage,
+// BreadcrumbList, ItemList) must NOT ship on every page — blog posts emit
+// their own FAQPage/BreadcrumbList and duplicates trigger GSC errors.
+const SITEWIDE_SCHEMAS = [organization, website];
 
 // Homepage only: localBusiness carries aggregateRating. Google's Review
 // Snippets feature expects rating markup only on the page that represents
 // the rated entity — shipping it sitewide (e.g. on /blog) previously
 // triggered a "Review has multiple aggregate ratings" GSC error.
-const HOMEPAGE_SCHEMAS = [localBusiness];
+const HOMEPAGE_SCHEMAS = [localBusiness, webpage, faq, serviceList];
 
 export default function JsonLd({ includeRatings = false }: { includeRatings?: boolean }) {
-  const schemas = includeRatings
-    ? [...SITEWIDE_SCHEMAS, ...HOMEPAGE_SCHEMAS]
-    : SITEWIDE_SCHEMAS;
+  // layout.tsx renders the sitewide set on every page; the homepage adds
+  // <JsonLd includeRatings /> for its page-specific set only (no repeats).
+  const schemas = includeRatings ? HOMEPAGE_SCHEMAS : SITEWIDE_SCHEMAS;
   return (
     <>
       {schemas.map((schema, i) => (

@@ -8,6 +8,9 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
+        // Mirrors --ink / --ink-soft / --mute in globals.css so bg-ink etc. exist
+        ink: { DEFAULT: "#1d1d1f", soft: "#424245" },
+        mute: "#6e6e73",
         brand: {
           blue: "#00aaff",
           navy: "#1a4f9a",
